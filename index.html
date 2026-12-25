@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1230">
+<title>Merry Christmas 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --gold:#ffd86b; --red:#ff4d5e; --ink:#f4f7ff; --muted:#b9c5ee;
+  --tree-w:clamp(150px,27vw,400px);
+  --tree-h:clamp(230px,52vh,560px);
+  --tree-side:1.5vw;
+  --tree-bottom:0px;
+  --H:100vh;
+}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}
+body{
+  font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--ink);background:#070b24;user-select:none;-webkit-user-select:none;
+}
+input{user-select:text;-webkit-user-select:text}
+canvas{position:fixed;left:0;top:0;pointer-events:none}
+img{-webkit-user-drag:none;user-select:none}
+
+/* ---------- backdrop scenery ---------- */
+.sky{position:fixed;inset:0;z-index:0;
+  background:
+   radial-gradient(1.2px 1.2px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 28% 8%,#fff 60%,transparent),
+   radial-gradient(1.4px 1.4px at 44% 22%,#fff 60%,transparent),radial-gradient(1px 1px at 63% 12%,#fff 60%,transparent),
+   radial-gradient(1.3px 1.3px at 78% 26%,#fff 60%,transparent),radial-gradient(1px 1px at 91% 9%,#fff 60%,transparent),
+   radial-gradient(1px 1px at 8% 40%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 85% 46%,#fff 60%,transparent),
+   radial-gradient(ellipse at 50% -10%,#2b3a94 0%,#17206a 34%,#0b1236 70%,#060920 100%);}
+.fog{position:fixed;inset:-5%;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 18% 90%,rgba(190,215,255,.16),transparent 55%),radial-gradient(ellipse at 82% 95%,rgba(215,230,255,.14),transparent 55%);
+  animation:fogDrift 20s ease-in-out infinite alternate}
+@keyframes fogDrift{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
+.star{position:fixed;z-index:1;pointer-events:none;width:150px;height:2px;
+  background:linear-gradient(90deg,rgba(255,255,255,0),#fff,var(--gold));filter:drop-shadow(0 0 6px #fff);
+  transform:rotate(-27deg);opacity:0;animation:shoot 1.3s ease-out forwards}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(-27deg)}15%{opacity:1}100%{opacity:0;transform:translate(-520px,265px) rotate(-27deg)}}
+.lantern{position:fixed;bottom:-40px;z-index:1;pointer-events:none;width:18px;height:24px;border-radius:6px 6px 10px 10px;
+  background:radial-gradient(circle at 50% 60%,#fff7b2,#ffb703 55%,#fb8500);
+  box-shadow:0 0 18px rgba(255,190,60,.8),0 0 38px rgba(255,120,0,.4);opacity:0;animation:lanternRise linear forwards}
+@keyframes lanternRise{0%{transform:translate(0,0) rotate(-4deg);opacity:0}10%{opacity:.8}50%{transform:translate(24px,-55vh) rotate(4deg)}100%{transform:translate(-18px,-115vh) rotate(-3deg);opacity:0}}
+
+/* ---------- trees (identical geometry, right one mirrored) ---------- */
+.tree{position:fixed;bottom:var(--tree-bottom);width:var(--tree-w);height:var(--tree-h);z-index:2;pointer-events:none;
+  background:url('OBJECTS/TREE.PNG') center bottom/contain no-repeat;filter:drop-shadow(0 0 26px rgba(255,200,80,.28))}
+.tree.l{left:var(--tree-side)}
+.tree.r{right:var(--tree-side);transform:scaleX(-1)}
+
+#snowfall{z-index:3}
+#surface{z-index:6;left:0;bottom:0;top:auto}
+.egg{position:fixed;left:4vw;bottom:6px;z-index:9;font-size:34px;line-height:1;opacity:.6;cursor:pointer;
+  filter:drop-shadow(0 0 8px rgba(255,255,255,.6));transition:opacity .25s,transform .25s;touch-action:none}
+.egg:hover{opacity:1;transform:scale(1.12)}
+.egg.dance{animation:eggDance .6s ease-in-out 4}
+@keyframes eggDance{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-14px) rotate(-14deg)}50%{transform:translateY(-3px) rotate(14deg)}75%{transform:translateY(-12px) rotate(-9deg)}}
+
+/* ---------- card ---------- */
+.stage{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.card{position:relative;width:min(440px,92vw);pointer-events:auto;border-radius:30px;
+  background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(255,255,255,.04));
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:0 0 46px rgba(255,70,90,.30),0 0 100px rgba(255,215,0,.12),inset 0 1px 0 rgba(255,255,255,.25);
+  will-change:transform}
+.card::before{content:'';position:absolute;inset:-5px;border-radius:35px;padding:5px;pointer-events:none;opacity:.88;
+  background:repeating-linear-gradient(-45deg,#ff4d5e 0 12px,#fff 12px 24px);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+.lights{position:absolute;inset:0;pointer-events:none;z-index:3}
+.bulb{position:absolute;width:9px;height:9px;border-radius:50%;animation:twinkle 1.5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.4;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
+.card-scroll{max-height:calc(var(--H) - 40px);overflow-y:auto;overflow-x:hidden;border-radius:30px;padding:26px 22px 22px;text-align:center;
+  scrollbar-width:none;touch-action:pan-y;overscroll-behavior:contain}
+.card-scroll::-webkit-scrollbar{display:none}
+.badge{display:inline-block;font-size:.72rem;color:var(--gold);background:rgba(255,216,107,.13);border:1px solid rgba(255,216,107,.4);
+  padding:4px 12px;border-radius:99px;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.bell-wrap{position:relative;width:92px;height:92px;margin:0 auto 2px;display:flex;justify-content:center;align-items:flex-start}
+.bell{width:88px;height:88px;background:url('OBJECTS/BELL.PNG') center/contain no-repeat;transform-origin:50% 8%;cursor:pointer;
+  filter:drop-shadow(0 0 14px #ffd700) drop-shadow(0 0 26px rgba(255,107,0,.7));will-change:transform;touch-action:manipulation}
+.ripple{position:absolute;left:50%;top:55%;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;pointer-events:none;
+  border:2px solid rgba(255,215,0,.9);animation:ripple .9s ease-out forwards}
+@keyframes ripple{from{transform:scale(.6);opacity:.95}to{transform:scale(2.9);opacity:0}}
+h1{font-family:'Great Vibes','Brush Script MT',cursive;font-weight:400;font-size:clamp(2.1rem,8.5vw,2.7rem);line-height:1.12;cursor:pointer;
+  background:linear-gradient(90deg,var(--gold),#ff8a96,var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;animation:shimmer 5s linear infinite;word-break:break-word;margin-bottom:2px}
+@keyframes shimmer{to{background-position:200% center}}
+.sub{font-size:.84rem;color:var(--muted);margin-bottom:12px}
+.frame{width:116px;height:116px;margin:0 auto 12px;padding:4px;border-radius:50%;position:relative;
+  background:linear-gradient(135deg,var(--gold),var(--red),var(--gold));box-shadow:0 0 22px rgba(255,216,107,.5)}
+.frame img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;background:#1a2468}
+.frame.nophoto img{opacity:0}
+.frame.nophoto::after{content:'💖';position:absolute;inset:4px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;background:radial-gradient(circle,#3a2a7a,#1a2468)}
+.name{width:176px;max-width:100%;padding:6px 14px;border-radius:99px;border:1px solid rgba(255,216,107,.45);
+  background:rgba(255,255,255,.1);color:#fff;font:400 16px 'Poppins',system-ui,sans-serif;text-align:center;outline:none;margin-bottom:12px}
+.name::placeholder{color:rgba(255,255,255,.55)}
+.name:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,216,107,.2)}
+.gift-btn{display:block;width:96px;height:96px;margin:0 auto;border:0;cursor:pointer;background:url('OBJECTS/GIFT.PNG') center/contain no-repeat;
+  filter:drop-shadow(0 0 16px rgba(255,60,80,.75));animation:giftPulse 2.2s ease-in-out infinite;touch-action:manipulation}
+.gift-btn:active{transform:scale(.92)}
+@keyframes giftPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.hint{font-size:.72rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);margin-top:2px}
+.msg{margin-top:12px;text-align:left;display:flex;flex-direction:column;gap:7px;min-height:0}
+.line{background:rgba(255,255,255,.13);border:1px solid rgba(255,216,107,.3);border-radius:15px 15px 15px 4px;padding:9px 13px;
+  font-size:.88rem;line-height:1.5;color:#fff6f8;animation:lineIn .3s ease both}
+@keyframes lineIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.caret{display:inline-block;width:2px;height:1em;background:var(--gold);margin-left:2px;vertical-align:-2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sig{font-family:'Great Vibes','Brush Script MT',cursive;font-size:1.7rem;color:var(--gold);text-align:right;margin-top:6px;opacity:0;transition:opacity .6s}
+.sig.show{opacity:1}
+.react{display:none;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:10px}
+.react.show{display:flex}
+.pill{background:rgba(10,18,50,.7);border:1px solid rgba(255,216,107,.35);color:#fff;padding:6px 12px;border-radius:99px;font:400 .75rem 'Poppins',sans-serif;cursor:pointer;touch-action:manipulation}
+.pill:hover{background:rgba(255,216,107,.2)}
+.secret{display:none;margin-top:10px;padding:9px 12px;border-radius:12px;background:rgba(255,216,107,.14);border:1px solid rgba(255,216,107,.45);color:#fff3b0;font-size:.8rem;line-height:1.45}
+.secret.show{display:block;animation:lineIn .4s ease both}
+.nn{margin-top:10px;min-height:18px;font-size:.8rem;color:var(--gold)}
+
+/* ---------- world: snowballs, gifts, santa ---------- */
+#world{position:fixed;inset:0;z-index:20;pointer-events:none}
+.sb{position:absolute;left:0;top:0;width:100px;height:100px;border-radius:var(--br);z-index:1;cursor:grab;pointer-events:auto;touch-action:none;
+  will-change:transform;box-shadow:0 10px 22px rgba(5,12,40,.35)}
+.sb.nopt{pointer-events:none}
+.sb.drag{cursor:grabbing}
+.sb .blob{position:absolute;inset:0;border-radius:inherit;
+  background:
+   radial-gradient(circle at 24% 62%,rgba(150,185,230,.42) 0 9%,transparent 11%),
+   radial-gradient(circle at 70% 30%,rgba(150,185,230,.36) 0 8%,transparent 10%),
+   radial-gradient(circle at 58% 76%,rgba(150,185,230,.3) 0 7%,transparent 9%),
+   radial-gradient(circle at 40% 24%,rgba(150,185,230,.28) 0 6%,transparent 8%),
+   #f4f9ff}
+.sb::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95),rgba(255,255,255,0) 46%),radial-gradient(circle at 72% 84%,rgba(105,145,205,.5),rgba(105,145,205,0) 62%)}
+.face{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .25s}
+.face.on{opacity:1}
+.face i{position:absolute;display:block}
+.eye{top:34%;width:9%;height:9%;border-radius:50%;background:#171d33}
+.eye.a{left:30%}.eye.b{left:61%}
+.nose{left:46%;top:47%;width:36%;height:13%;background:linear-gradient(90deg,#ffa23a,#e4570c);clip-path:polygon(0 0,100% 50%,0 100%);transform:rotate(7deg);transform-origin:0 50%}
+.smile{left:34%;top:64%;width:32%;height:13%;border-bottom:4px solid #171d33;border-radius:0 0 60% 60%}
+.hat{position:absolute;left:24%;top:-30%;width:52%;font-size:0;display:none;z-index:3}
+.hat.on{display:block}
+.hat::before{content:'';display:block;padding-top:80%;background:linear-gradient(#2b2f45,#14172a);clip-path:polygon(18% 100%,22% 12%,78% 12%,82% 100%)}
+.hat::after{content:'';position:absolute;left:-14%;right:-14%;bottom:0;height:20%;background:#14172a;border-radius:99px}
+.gift{position:absolute;left:0;top:0;width:100px;height:100px;z-index:2;cursor:grab;pointer-events:auto;touch-action:none;will-change:transform;
+  background:url('OBJECTS/GIFT.PNG') center/contain no-repeat}
+.gift.drag{cursor:grabbing;z-index:4}
+.santa-hat{position:absolute;left:0;top:0;width:100px;height:100px;z-index:3;pointer-events:none;will-change:transform}
+.santa-hat::before{content:'';position:absolute;inset:16% 0 14% 0;background:linear-gradient(#f0394e,#b3122a);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.santa-hat::after{content:'';position:absolute;left:36%;top:2%;width:28%;height:28%;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8)}
+.santa-hat i{position:absolute;left:-2%;right:-2%;bottom:8%;height:16%;border-radius:99px;background:#fff}
+.santa{position:absolute;left:0;top:0;z-index:5;width:clamp(86px,11vw,128px);aspect-ratio:124/152;cursor:grab;pointer-events:auto;touch-action:none;
+  will-change:transform;transition:opacity .35s}
+.santa img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
+.bubble{position:absolute;z-index:6;pointer-events:none;background:rgba(255,255,255,.96);color:#a01c2c;font-weight:600;font-size:.8rem;
+  padding:6px 12px;border-radius:14px;white-space:nowrap;animation:bubbleUp 1.5s ease-out forwards}
+@keyframes bubbleUp{0%{opacity:0;transform:translateY(8px) scale(.7)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+#fx{z-index:50}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:160;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:rgba(10,16,46,.9);border:1px solid rgba(255,216,107,.4);color:#fff;padding:9px 16px;border-radius:99px;font-size:.8rem;max-width:90vw;text-align:center;
+  transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- menu ---------- */
+.menu-btn{position:fixed;top:max(14px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));z-index:150;width:42px;height:42px;border-radius:13px;
+  border:1px solid rgba(255,216,107,.4);background:rgba(10,18,48,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  color:var(--gold);font-size:20px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.35);transition:background .2s,transform .2s;touch-action:manipulation}
+.menu-btn:hover{background:rgba(255,216,107,.2);transform:scale(1.06)}
+.backdrop{position:fixed;inset:0;z-index:130;background:rgba(2,5,20,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s}
+.backdrop.open{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;left:0;bottom:0;z-index:140;width:min(320px,88vw);padding:calc(66px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(165deg,rgba(20,30,74,.96),rgba(8,12,34,.98));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border-right:1px solid rgba(255,216,107,.3);box-shadow:10px 0 40px rgba(0,0,0,.55);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
+  transform:translateX(-105%);transition:transform .35s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;gap:8px}
+.panel.open{transform:none}
+.panel h2{font-family:'Great Vibes',cursive;font-weight:400;font-size:1.9rem;color:var(--gold);margin:-4px 0 2px}
+.gt{font-size:.68rem;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold);margin:8px 2px 0;opacity:.9}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.76rem;color:#dbe4ff}
+.stats span{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:7px 10px}
+.stats b{color:#fff;font-variant-numeric:tabular-nums}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.09);color:var(--ink);font:500 .84rem 'Poppins',system-ui,sans-serif;cursor:pointer;text-align:left;touch-action:manipulation}
+.row:hover{background:rgba(255,255,255,.11)}
+.row small{color:var(--muted);font-weight:400}
+.sw{position:relative;flex:none;width:42px;height:24px;border-radius:99px;background:rgba(255,255,255,.2);transition:background .2s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+[aria-checked="true"] .sw{background:linear-gradient(135deg,#ff7a8a,#ff4d5e)}
+[aria-checked="true"] .sw::after{transform:translateX(18px)}
+.slider{cursor:default}
+.slider input{flex:1;min-width:0;accent-color:#ffd86b;cursor:pointer}
+.photo{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:rgba(255,216,107,.07);border:1px solid rgba(255,216,107,.25)}
+.preview{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#1a2468;flex:none}
+.photo-btns{display:flex;flex-direction:column;gap:6px;flex:1}
+.pbtn{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,216,107,.4);background:rgba(255,216,107,.16);color:#fff3b0;font:500 .76rem 'Poppins',sans-serif;cursor:pointer;touch-action:manipulation}
+.pbtn.ghost{background:transparent;color:var(--muted);border-color:rgba(255,255,255,.2)}
+.pbtn:hover{background:rgba(255,216,107,.28)}
+
+body.rm *,body.rm *::before,body.rm *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+
+@media (max-width:640px){
+  :root{--tree-w:36vw;--tree-h:34vh;--tree-side:-3vw}
+}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="fog"></div>
+<div id="lanterns"></div>
+<div id="stars"></div>
+<div class="tree l"></div>
+<div class="tree r"></div>
+<canvas id="snowfall"></canvas>
+<canvas id="surface"></canvas>
+<div class="egg" id="egg" title="🎄">⛄</div>
+
+<main class="stage">
+  <div class="card" id="card">
+    <div class="lights" id="lights"></div>
+    <div class="card-scroll">
+      <div class="badge" id="countdown">🎄 Counting down…</div>
+      <div class="bell-wrap" id="bellWrap"><div class="bell" id="bell" role="button" aria-label="Ring the bell"></div></div>
+      <h1 id="title">Merry Christmas, Mahal!</h1>
+      <p class="sub">A little magic made just for you ✨</p>
+      <div class="frame" id="frame"><img id="photo" src="OBJECTS/PHOTO.PNG" alt="Our photo"></div>
+      <input class="name" id="nameInput" type="text" maxlength="24" placeholder="Enter her name…" autocomplete="off" aria-label="Name">
+      <button class="gift-btn" id="giftBtn" aria-label="Open your gift"></button>
+      <p class="hint" id="hint">Tap the gift 🎁</p>
+      <div class="msg" id="msg" aria-live="polite"></div>
+      <div class="sig" id="sig"></div>
+      <div class="react" id="react">
+        <button type="button" class="pill" data-r="💖 Love it!">💖 Love it!</button>
+        <button type="button" class="pill" data-r="🥰 Miss you!">🥰 Miss you!</button>
+        <button type="button" class="pill" data-r="🎄 Merry Xmas!">🎄 Merry Xmas!</button>
+      </div>
+      <p class="secret" id="secret"></p>
+      <p class="nn" id="nn"></p>
+    </div>
+  </div>
+</main>
+
+<div id="world">
+  <div class="santa" id="santa"><img src="OBJECTS/SANTA.PNG" alt="Santa" draggable="false"></div>
+</div>
+<canvas id="fx"></canvas>
+<div class="toast" id="toast" role="status"></div>
+
+<button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="panel">☰</button>
+<div class="backdrop" id="backdrop"></div>
+<aside class="panel" id="panel" aria-label="Settings" aria-hidden="true" inert>
+  <h2>Settings</h2>
+  <div class="stats">
+    <span>🎁 Gifts <b id="stGifts">0</b></span>
+    <span>🏗️ Stack <b id="stStack">0</b></span>
+    <span>⛄ Snowmen <b id="stMen">0</b></span>
+    <span>❄️ Depth <b id="stDepth">0%</b></span>
+  </div>
+
+  <div class="gt">Sound</div>
+  <button type="button" class="row" role="switch" aria-checked="false" data-switch="music"><span>🎵 Music</span><i class="sw"></i></button>
+  <label class="row slider"><span>🔊 Volume</span><input type="range" id="volume" min="0" max="1" step="0.05" value="0.7" aria-label="Music volume"></label>
+  <button type="button" class="row" role="switch" aria-checked="true" data-switch="sfx"><span>🔔 Sound effects</span><i class="sw"></i></button>
+  <button type="button" class="row" role="switch" aria-checked="false" data-switch="wind"><span>🌬️ Ambient wind</span><i class="sw"></i></button>
+  <button type="button" class="row" role="switch" aria-checked="false" data-switch="beat"><span>🥁 Beat sync</span><i class="sw"></i></button>
+
+  <div class="gt">Snow &amp; gifts</div>
+  <label class="row slider"><span>❄️ Snow</span><input type="range" id="snowAmt" min="0" max="120" step="2" value="44" aria-label="Snow intensity"></label>
+  <button type="button" class="row" role="switch" aria-checked="false" data-switch="magnet"><span>🧲 Magnet</span><i class="sw"></i></button>
+  <button type="button" class="row" data-action="rain"><span>🌧️ Rain gifts</span><small>+25</small></button>
+  <button type="button" class="row" data-action="clear"><span>🧹 Clear gifts</span><small>reset</small></button>
+  <button type="button" class="row" data-action="naughty"><span>🎅 Naughty / Nice</span><small>roll</small></button>
+
+  <div class="gt">Photo</div>
+  <div class="photo">
+    <img class="preview" id="menuPreview" src="OBJECTS/PHOTO.PNG" alt="Photo preview">
+    <div class="photo-btns">
+      <button type="button" class="pbtn" data-action="pickPhoto">📸 Add photo</button>
+      <button type="button" class="pbtn ghost" data-action="resetPhoto">Reset to default photo</button>
+    </div>
+  </div>
+  <input type="file" id="photoInput" accept="image/*" hidden>
+
+  <div class="gt">Display</div>
+  <button type="button" class="row" role="switch" aria-checked="false" data-switch="motion"><span>♿ Reduce motion</span><i class="sw"></i></button>
+  <button type="button" class="row" data-action="fullscreen"><span>⛶ Fullscreen</span><small>toggle</small></button>
+  <button type="button" class="row" data-action="share"><span>📤 Share</span><small>send</small></button>
+</aside>
+
+<audio id="music" src="AUDIO/MUSIC.MP3" loop preload="auto"></audio>
+
+<script>
+(() => {
+'use strict';
+
+/* ================================================================
+   CONFIG – edit these to personalise the card
+================================================================ */
+const CONFIG = {
+  defaultName: 'Mahal',
+  signature: '— From Deepu 💕',
+  lines: [
+    'Merry Christmas, mahal ko. 🎶💖',
+    'Take care, stay safe, and always keep smiling, because I love your smile. 😊',
+    'I want to be your all-season Santa. 🎅',
+    'Gihigugma tika, mahal ko. 💖'
+  ],
+  secret: '💌 Secret unlocked: You are the best gift in my entire life, always and forever! ❤️',
+  defaultPhoto: 'OBJECTS/PHOTO.PNG',
+  beatBpm: 112
+};
+/* =====================================================================
+   Helpers
+===================================================================== */
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => v < a ? a : (v > b ? b : v);
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[(Math.random() * a.length) | 0];
+const TAU = Math.PI * 2;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const nowMs = () => performance.now();
+const html = document.documentElement;
+
+let W = 1, H = 1, dpr = 1;
+let reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+let menuOpen = false, dragCount = 0, magnetOn = false, beatSync = false;
+let simStep = 0, lastCarve = -1e9;
+
+function measure() {
+  W = html.clientWidth || window.innerWidth;
+  H = html.clientHeight || window.innerHeight;
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+}
+measure();
+
+/* =====================================================================
+   Audio engine (Web Audio, unlocked on first interaction)
+===================================================================== */
+const AudioFX = (() => {
+  let ctx = null, out = null, noise = null, enabled = true, lastGesture = 0;
+  let wSrc = null, wGain = null, wLfo = null;
+  const last = {};
+
+  function makeNoise() {
+    const len = ctx.sampleRate * 2;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return buf;
+  }
+  function unlock() {
+    lastGesture = nowMs();
+    try {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ctx = new AC();
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -16; comp.ratio.value = 6;
+        out = ctx.createGain(); out.gain.value = 0.85;
+        out.connect(comp); comp.connect(ctx.destination);
+        noise = makeNoise();
+      }
+      if (ctx.state !== 'running') ctx.resume().catch(() => {});
+    } catch (e) { /* audio unavailable */ }
+  }
+  function ac() {
+    if (!ctx || !enabled) return null;
+    if (ctx.state !== 'running') {
+      ctx.resume().catch(() => {});
+      if (nowMs() - lastGesture > 1500) return null;
+    }
+    return ctx;
+  }
+  function gate(k, gap) {
+    const n = nowMs();
+    if (n - (last.any || 0) < 18) return false;
+    if (n - (last[k] || 0) < gap) return false;
+    last[k] = n; last.any = n;
+    return true;
+  }
+  function tone(f, d, o = {}) {
+    const c = ac(); if (!c) return;
+    const t = c.currentTime + (o.delay || 0);
+    const os = c.createOscillator(), g = c.createGain();
+    os.type = o.type || 'sine';
+    os.frequency.setValueAtTime(f, t);
+    if (o.slide) os.frequency.exponentialRampToValueAtTime(Math.max(30, o.slide), t + d);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, o.vol || 0.1), t + (o.attack || 0.005));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    os.connect(g); g.connect(out);
+    os.start(t); os.stop(t + d + 0.03);
+  }
+  function burst(d, o = {}) {
+    const c = ac(); if (!c || !noise) return;
+    const t = c.currentTime + (o.delay || 0);
+    const src = c.createBufferSource(); src.buffer = noise;
+    const f = c.createBiquadFilter(); f.type = o.type || 'bandpass';
+    f.frequency.value = o.freq || 1800; f.Q.value = o.q || 0.9;
+    const g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, o.vol || 0.1), t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    src.connect(f); f.connect(g); g.connect(out);
+    src.start(t, Math.random() * 1.2, d + 0.05);
+  }
+  function bellStrike(delay, vol) {
+    const base = 1318.5;
+    [[1, 1], [2.01, .55], [2.76, .4], [4.07, .22], [5.4, .14]].forEach(([r, g], i) =>
+      tone(base * r, 1.5 - i * 0.18, { vol: vol * g, delay, attack: 0.003 }));
+  }
+  return {
+    unlock,
+    get enabled() { return enabled; },
+    set enabled(v) { enabled = v; },
+    bellRing(fast) {
+      if (!ac()) return;
+      const n = fast ? 5 : 3, gap = fast ? 0.12 : 0.26;
+      for (let i = 0; i < n; i++) bellStrike(i * gap, 0.16 * (1 - i * 0.1));
+      if (navigator.vibrate) { try { navigator.vibrate(fast ? [50, 30, 50, 30, 90] : [70, 50, 120]); } catch (e) {} }
+    },
+    laugh() {
+      const c = ac(); if (!c) return;
+      for (let i = 0; i < 3; i++) {
+        const t = c.currentTime + i * 0.27;
+        const os = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+        os.type = 'sawtooth';
+        const base = 150 - i * 12;
+        os.frequency.setValueAtTime(base, t);
+        os.frequency.exponentialRampToValueAtTime(base * 0.72, t + 0.2);
+        f.type = 'bandpass'; f.frequency.value = 680; f.Q.value = 2.2;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.28, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+        os.connect(f); f.connect(g); g.connect(out);
+        os.start(t); os.stop(t + 0.25);
+        burst(0.05, { delay: i * 0.27, freq: 1400, vol: 0.04 });
+      }
+    },
+    thump(v) { if (gate('thump', 70)) tone(150, 0.13, { slide: 60, vol: clamp(v / 5000, 0.03, 0.16) }); },
+    knock(v) { if (gate('knock', 55)) tone(500 + Math.random() * 180, 0.06, { type: 'triangle', slide: 360, vol: clamp(v / 6000, 0.02, 0.08) }); },
+    wall(v) { if (gate('wall', 90)) tone(210, 0.1, { slide: 120, vol: clamp(v / 9000, 0.04, 0.12) }); },
+    crunch() { if (gate('crunch', 95)) burst(0.07, { freq: 2200, q: 0.8, vol: 0.08 }); },
+    puff() { if (gate('puff', 80)) burst(0.22, { type: 'lowpass', freq: 900, vol: 0.12 }); },
+    hop() { if (gate('hop', 60)) tone(380, 0.07, { type: 'square', slide: 620, vol: 0.035 }); },
+    pop() { if (gate('pop', 60)) tone(480, 0.09, { type: 'triangle', slide: 1100, vol: 0.09 }); },
+    click() { if (gate('click', 40)) tone(660, 0.06, { type: 'triangle', vol: 0.05 }); },
+    chime() {
+      if (!gate('chime', 120)) return;
+      tone(1568, 0.5, { vol: 0.05 }); tone(2093, 0.5, { delay: 0.07, vol: 0.04 }); tone(2637, 0.6, { delay: 0.14, vol: 0.035 });
+    },
+    boom() { if (gate('boom', 120)) { burst(0.5, { type: 'lowpass', freq: 260, vol: 0.2 }); tone(90, 0.4, { slide: 40, vol: 0.16 }); } },
+    whoosh() { if (gate('whoosh', 200)) burst(0.3, { freq: 1100, q: 0.6, vol: 0.09 }); },
+    wind(on) {
+      if (on) {
+        unlock();
+        if (!ctx || wSrc) return;
+        wSrc = ctx.createBufferSource(); wSrc.buffer = noise; wSrc.loop = true;
+        const f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 380; f.Q.value = 0.7;
+        wGain = ctx.createGain(); wGain.gain.value = 0.0001;
+        wLfo = ctx.createOscillator(); wLfo.frequency.value = 0.11;
+        const lg = ctx.createGain(); lg.gain.value = 0.012;
+        wLfo.connect(lg); lg.connect(wGain.gain);
+        wSrc.connect(f); f.connect(wGain); wGain.connect(out);
+        wSrc.start(); wLfo.start();
+        wGain.gain.setTargetAtTime(0.03, ctx.currentTime, 0.6);
+      } else if (wSrc) {
+        const s = wSrc, l = wLfo, g = wGain;
+        wSrc = wLfo = wGain = null;
+        g.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25);
+        setTimeout(() => { try { s.stop(); l.stop(); } catch (e) {} }, 1200);
+      }
+    }
+  };
+})();
+['pointerdown', 'keydown', 'touchend'].forEach(ev =>
+  window.addEventListener(ev, AudioFX.unlock, { capture: true, passive: true }));
+
+/* =====================================================================
+   UI helpers: toast, menu, switches
+===================================================================== */
+const toastEl = $('toast');
+let toastTimer = 0;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+}
+
+const panel = $('panel'), menuBtn = $('menuBtn'), backdrop = $('backdrop');
+function setMenu(open) {
+  menuOpen = open;
+  panel.classList.toggle('open', open);
+  backdrop.classList.toggle('open', open);
+  panel.setAttribute('aria-hidden', String(!open));
+  panel.toggleAttribute('inert', !open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  menuBtn.textContent = open ? '✕' : '☰';
+  if (open) releaseForming();
+}
+menuBtn.addEventListener('click', () => { AudioFX.click(); setMenu(!menuOpen); });
+backdrop.addEventListener('click', () => setMenu(false));
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && menuOpen) setMenu(false); });
+
+function uiSwitch(key, on) {
+  const el = panel.querySelector(`[data-switch="${key}"]`);
+  if (el) el.setAttribute('aria-checked', String(on));
+}
+
+/* =====================================================================
+   Canvases
+===================================================================== */
+const snowfallC = $('snowfall'), surfC = $('surface'), fxC = $('fx');
+const fctx = snowfallC.getContext('2d'), sctx = surfC.getContext('2d'), xctx = fxC.getContext('2d');
+const SURF_H = 150;
+
+function sizeCanvas(c, w, h) {
+  c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+  c.style.width = w + 'px'; c.style.height = h + 'px';
+}
+
+/* =====================================================================
+   Snow surface (height field – every column is independent)
+===================================================================== */
+const COL = 6, MIN_D = 5, MAX_D = 64;
+let depth = new Float32Array(8);
+const capAt = x => 44 + 5 * Math.sin(x * 0.011) + 3 * Math.sin(x * 0.027 + 1.3);
+
+function initDepth() {
+  const n = Math.ceil(W / COL) + 3, old = depth;
+  depth = new Float32Array(n);
+  for (let i = 0; i < n; i++) depth[i] = (old.length > 8 && i < old.length) ? old[i] : capAt(i * COL) * 0.62;
+}
+function depthAt(x) {
+  const f = clamp(x / COL, 0, depth.length - 1.001), i = f | 0, t = f - i;
+  return depth[i] * (1 - t) + depth[i + 1] * t;
+}
+function groundH(x, r) {
+  const h = r * 0.5;
+  return Math.max(depthAt(x), depthAt(x - h), depthAt(x + h));
+}
+// Remove snow ONLY under the footprint [x-half, x+half]; returns removed area (px²)
+function carve(x, half, amt) {
+  const i0 = Math.max(0, Math.floor((x - half) / COL)), i1 = Math.min(depth.length - 1, Math.ceil((x + half) / COL));
+  let removed = 0;
+  for (let i = i0; i <= i1; i++) {
+    const u = (i * COL - x) / half;
+    if (u < -1 || u > 1) continue;
+    const w = 0.5 * (1 + Math.cos(Math.PI * u));
+    const take = Math.min(amt * w, depth[i] - MIN_D);
+    if (take > 0) { depth[i] -= take; removed += take; }
+  }
+  return removed * COL;
+}
+function addSnow(x, half, area) {
+  const i0 = Math.max(0, Math.floor((x - half) / COL)), i1 = Math.min(depth.length - 1, Math.ceil((x + half) / COL));
+  let sw = 0;
+  for (let i = i0; i <= i1; i++) { const u = (i * COL - x) / half; if (u >= -1 && u <= 1) sw += 0.5 * (1 + Math.cos(Math.PI * u)); }
+  if (sw <= 0) return;
+  for (let i = i0; i <= i1; i++) {
+    const u = (i * COL - x) / half;
+    if (u < -1 || u > 1) continue;
+    const w = 0.5 * (1 + Math.cos(Math.PI * u));
+    depth[i] = Math.min(capAt(i * COL) + 8, depth[i] + area * w / (sw * COL));
+  }
+}
+function updateSnow(dt, now) {
+  const idle = now - lastCarve > 2500;
+  const rate = idle ? 4.5 : 0.35;
+  const n = depth.length;
+  for (let i = 0; i < n; i++) {
+    const cap = capAt(i * COL);
+    if (depth[i] < cap) depth[i] = Math.min(cap, depth[i] + rate * dt);
+  }
+  // angle of repose: steep walls slump into neighbours (mass conserving)
+  const maxDiff = 3.6;
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = 0; i < n - 1; i++) {
+      const diff = depth[i] - depth[i + 1];
+      if (diff > maxDiff) { const t = (diff - maxDiff) * 0.25; depth[i] -= t; depth[i + 1] += t; }
+      else if (diff < -maxDiff) { const t = (-diff - maxDiff) * 0.25; depth[i] += t; depth[i + 1] -= t; }
+    }
+  }
+  for (let i = 0; i < n; i++) depth[i] = clamp(depth[i], MIN_D, MAX_D);
+}
+function drawSurface() {
+  const c = sctx;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.clearRect(0, 0, W, SURF_H);
+  c.beginPath();
+  c.moveTo(0, SURF_H);
+  for (let i = 0; i < depth.length; i++) c.lineTo(i * COL, SURF_H - depth[i]);
+  c.lineTo((depth.length - 1) * COL, SURF_H);
+  c.closePath();
+  const g = c.createLinearGradient(0, SURF_H - MAX_D, 0, SURF_H);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(0.45, '#e9f3ff'); g.addColorStop(1, '#b7d3f0');
+  c.fillStyle = g; c.fill();
+  c.beginPath();
+  for (let i = 0; i < depth.length; i++) { const x = i * COL, y = SURF_H - depth[i]; if (i === 0) c.moveTo(x, y); else c.lineTo(x, y); }
+  c.strokeStyle = 'rgba(255,255,255,.95)'; c.lineWidth = 2; c.stroke();
+}
+
+/* =====================================================================
+   Particles (fireworks, confetti, puffs, sparkles, trail)
+===================================================================== */
+const parts = [];
+const PAL = ['#ffd86b', '#ff4d5e', '#4ade80', '#38bdf8', '#ffffff', '#c084fc'];
+function addPart(p) { p.life = 1; if (parts.length > 1100) parts.shift(); parts.push(p); }
+function spawnPuff(x, y, r, n) {
+  if (reduceMotion) n = Math.ceil(n / 3);
+  for (let i = 0; i < n; i++) {
+    const a = rand(0, TAU), s = rand(40, 170);
+    addPart({ t: 'puff', x: x + Math.cos(a) * r * 0.5, y: y + Math.sin(a) * r * 0.5, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 20, g: -30, drag: 2.2, ttl: rand(0.5, 0.9), r: rand(5, 13) });
+  }
+}
+function sparkles(x, y, n, col) {
+  if (reduceMotion) n = Math.ceil(n / 3);
+  for (let i = 0; i < n; i++) {
+    const a = rand(0, TAU), s = rand(60, 260);
+    addPart({ t: 'spark', x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: 120, drag: 1.8, ttl: rand(0.6, 1.2), r: rand(1.5, 3.5), c: col || pick(PAL), add: true });
+  }
+}
+function burstFx(x, y) {
+  const col = pick(PAL), n = reduceMotion ? 18 : 46;
+  for (let i = 0; i < n; i++) {
+    const a = TAU * i / n + rand(-0.05, 0.05), s = rand(110, 330);
+    addPart({ t: 'dot', x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: 170, drag: 1.5, ttl: rand(1.0, 1.7), r: rand(1.6, 3.2), c: i % 5 === 0 ? '#fff' : col, add: true });
+  }
+}
+function fireworks(n) {
+  for (let i = 0; i < n; i++) {
+    setTimeout(() => {
+      if (document.hidden) return;
+      burstFx(rand(W * 0.12, W * 0.88), rand(H * 0.1, H * 0.5));
+      AudioFX.boom();
+    }, i * 260 + rand(0, 120));
+  }
+}
+function confetti(n) {
+  if (reduceMotion) n = Math.ceil(n / 3);
+  const cols = ['#ff4d5e', '#22c55e', '#ffd86b', '#ffffff', '#38bdf8'];
+  for (let i = 0; i < n; i++)
+    addPart({ t: 'rect', x: rand(0, W), y: rand(-60, -5), vx: rand(-60, 60), vy: rand(130, 300), g: 60, drag: 0.35, ttl: rand(3.5, 5.5), w: rand(6, 10), h: rand(4, 6), c: pick(cols), rot: rand(0, TAU), vr: rand(-8, 8) });
+}
+function textBurst(x, y, ch, n) {
+  for (let i = 0; i < n; i++)
+    addPart({ t: 'text', x, y, vx: rand(-90, 90), vy: rand(-160, -50), g: 90, drag: 0.8, ttl: rand(0.9, 1.5), ch, size: rand(14, 22) });
+}
+function updateParts(dt) {
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i];
+    p.life -= dt / p.ttl;
+    if (p.life <= 0) { parts[i] = parts[parts.length - 1]; parts.pop(); continue; }
+    p.vy += (p.g || 0) * dt;
+    const f = Math.exp(-(p.drag || 0) * dt);
+    p.vx *= f; p.vy *= f;
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    if (p.vr) p.rot += p.vr * dt;
+  }
+}
+let fxDirty = false;
+function drawParts() {
+  if (!parts.length && !fxDirty) return;
+  xctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  xctx.clearRect(0, 0, W, H);
+  fxDirty = parts.length > 0;
+  for (const p of parts) {
+    const a = Math.max(0, p.life);
+    xctx.globalCompositeOperation = p.add ? 'lighter' : 'source-over';
+    switch (p.t) {
+      case 'puff':
+        xctx.globalAlpha = a * 0.7; xctx.fillStyle = '#eef6ff';
+        xctx.beginPath(); xctx.arc(p.x, p.y, p.r * (1 + (1 - a) * 1.4), 0, TAU); xctx.fill(); break;
+      case 'dot':
+      case 'spark': {
+        xctx.globalAlpha = a; xctx.fillStyle = p.c;
+        const r = p.r * (0.6 + 0.4 * a);
+        xctx.beginPath(); xctx.arc(p.x, p.y, r, 0, TAU); xctx.fill();
+        if (p.t === 'spark') {
+          xctx.globalAlpha = a * 0.6; xctx.strokeStyle = p.c; xctx.lineWidth = 1;
+          xctx.beginPath(); xctx.moveTo(p.x - r * 2.6, p.y); xctx.lineTo(p.x + r * 2.6, p.y);
+          xctx.moveTo(p.x, p.y - r * 2.6); xctx.lineTo(p.x, p.y + r * 2.6); xctx.stroke();
+        }
+        break;
+      }
+      case 'rect':
+        xctx.globalAlpha = Math.min(1, a * 1.6); xctx.fillStyle = p.c;
+        xctx.save(); xctx.translate(p.x, p.y); xctx.rotate(p.rot); xctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); xctx.restore(); break;
+      case 'text':
+        xctx.globalAlpha = a; xctx.font = p.size + 'px sans-serif'; xctx.textAlign = 'center'; xctx.textBaseline = 'middle';
+        xctx.fillText(p.ch, p.x, p.y); break;
+    }
+  }
+  xctx.globalAlpha = 1; xctx.globalCompositeOperation = 'source-over';
+}
+
+/* =====================================================================
+   Snowfall (uses OBJECTS/SNOW.PNG, falls back to circles)
+===================================================================== */
+const snowImg = new Image();
+let snowImgOk = false;
+snowImg.onload = () => { snowImgOk = snowImg.naturalWidth > 0; };
+snowImg.src = 'OBJECTS/SNOW.PNG';
+const flakes = [];
+let flakeTarget = W < 640 ? 30 : 44;
+function makeFlake(init) {
+  const s = rand(9, 26);
+  return { bx: rand(0, W), y: init ? rand(-20, H) : rand(-60, -10), s, vy: rand(28, 70) * (0.55 + s / 30), amp: rand(10, 34), fr: rand(0.4, 1.1), ph: rand(0, TAU), rot: rand(0, TAU), rv: rand(-1, 1), a: rand(0.55, 0.95) };
+}
+function updateFlakes(dt, t) {
+  const target = reduceMotion ? Math.min(flakeTarget, 30) : flakeTarget;
+  while (flakes.length < target) flakes.push(makeFlake(true));
+  while (flakes.length > target) flakes.pop();
+  const sp = reduceMotion ? 0.2 : 1;
+  fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  fctx.clearRect(0, 0, W, H);
+  for (const f of flakes) {
+    f.y += f.vy * dt * sp;
+    if (!reduceMotion) f.rot += f.rv * dt;
+    if (f.y > H + 30) { f.y = rand(-50, -10); f.bx = rand(0, W); }
+    const x = f.bx + Math.sin(t * 0.001 * f.fr + f.ph) * f.amp * sp;
+    fctx.globalAlpha = f.a;
+    if (snowImgOk) {
+      const c = Math.cos(f.rot) * dpr, s = Math.sin(f.rot) * dpr;
+      fctx.setTransform(c, s, -s, c, x * dpr, f.y * dpr);
+      fctx.drawImage(snowImg, -f.s / 2, -f.s / 2, f.s, f.s);
+    } else {
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fctx.fillStyle = '#fff'; fctx.beginPath(); fctx.arc(x, f.y, f.s / 4, 0, TAU); fctx.fill();
+    }
+  }
+  fctx.globalAlpha = 1;
+}
+
+/* =====================================================================
+   Physics world: snowballs, gifts, hats  (circle bodies, fixed 120 Hz step)
+===================================================================== */
+const world = $('world');
+const bodies = [];
+const counts = { gift: 0, snow: 0 };
+let nextId = 1, snowmenFormed = 0, stackScore = 0;
+const G = 1900, DT = 1 / 120, CELL = 128;
+const MAX_GIFTS = 450, MAX_SNOW = 40;
+const grid = new Map();
+const gk = (cx, cy) => (cy + 20) * 1024 + (cx + 20);
+
+function makeBody(type, x, y, r, el) {
+  return { id: nextId++, type, x, y, r, m: r * r, vx: 0, vy: 0, el, held: false, asleep: false, sleepT: 0, grounded: false, onGround: false,
+    supStamp: -99, onStamp: -99, aboveStamp: -99, on: null, rot: 0, spin: 0, angle: 0, sfxT: 0, prevX: x, drag: null, dead: false, dirty: true, lastTap: 0 };
+}
+function wake(b) { b.asleep = false; b.sleepT = 0; b.dirty = true; }
+function wakeNear(x, y, rad) {
+  for (const b of bodies) if (b.asleep && Math.hypot(b.x - x, b.y - y) < rad + b.r) wake(b);
+}
+function removeBody(b) {
+  if (b.dead) return;
+  b.dead = true;
+  const i = bodies.indexOf(b);
+  if (i > -1) { bodies[i] = bodies[bodies.length - 1]; bodies.pop(); }
+  if (b.type === 'gift') counts.gift--;
+  if (b.type === 'snow') counts.snow--;
+  if (snowPtr.ball === b) snowPtr.ball = null;
+  if (b.drag) { b.drag = null; b.held = false; dragCount = Math.max(0, dragCount - 1); }
+  b.el.remove();
+  wakeNear(b.x, b.y, b.r * 2 + 60);
+}
+const sinkOf = b => b.type === 'snow' ? b.r * 0.16 : b.r * 0.08;
+
+function releaseVel(h) {
+  const n = nowMs(), recent = h.filter(s => n - s.t < 110);
+  if (recent.length < 2) return { x: 0, y: 0 };
+  const a = recent[0], z = recent[recent.length - 1], dt = (z.t - a.t) / 1000;
+  if (dt < 0.008) return { x: 0, y: 0 };
+  let vx = (z.x - a.x) / dt, vy = (z.y - a.y) / dt;
+  const sp = Math.hypot(vx, vy);
+  if (sp > 3200) { vx *= 3200 / sp; vy *= 3200 / sp; }
+  return { x: vx, y: vy };
+}
+function pushHist(h, x, y) {
+  h.push({ x, y, t: nowMs() });
+  if (h.length > 12) h.shift();
+}
+
+/* ---- creation ---- */
+const HUES = [0, 50, 120, 200, 280, 330];
+function createGift(x, y, vx, vy) {
+  if (counts.gift >= MAX_GIFTS) {
+    const old = bodies.find(b => b.type === 'gift');
+    if (old) removeBody(old);
+  }
+  const r = rand(15, 23);
+  const el = document.createElement('div');
+  el.className = 'gift';
+  el.style.filter = `hue-rotate(${pick(HUES)}deg) drop-shadow(0 3px 5px rgba(0,0,0,.45))`;
+  world.appendChild(el);
+  const b = makeBody('gift', clamp(x, r, W - r), y, r, el);
+  b.sc = r * 2.2 / 100; b.half = 50; b.vx = vx || 0; b.vy = vy || 0; b.spin = rand(-240, 240); b.rot = rand(0, 360);
+  bodies.push(b); counts.gift++;
+  attachDrag(b);
+  return b;
+}
+function blobRadius() {
+  const r = () => Math.round(rand(40, 60));
+  const a = r(), b2 = r(), c = r(), d = r();
+  return `${a}% ${100 - a}% ${100 - b2}% ${b2}% / ${c}% ${d}% ${100 - d}% ${100 - c}%`;
+}
+function buildFace() {
+  const f = document.createElement('div');
+  f.className = 'face';
+  f.innerHTML = '<i class="eye a"></i><i class="eye b"></i><i class="nose"></i><i class="smile"></i><span class="hat"></span>';
+  return f;
+}
+function createSnowball(x, y, r, forming) {
+  if (counts.snow >= MAX_SNOW) { const old = bodies.find(b => b.type === 'snow' && !b.held); if (old) dissolve(old); }
+  const el = document.createElement('div');
+  el.className = 'sb' + (forming ? ' nopt' : '');
+  el.style.setProperty('--br', blobRadius());
+  const blob = document.createElement('div'); blob.className = 'blob';
+  const face = buildFace();
+  el.appendChild(blob); el.appendChild(face);
+  world.appendChild(el);
+  const b = makeBody('snow', x, y, r, el);
+  b.half = 50; b.maxR = rand(26, 60); b.blob = blob; b.face = face; b.hatEl = face.querySelector('.hat');
+  b.faceOn = false; b.stackT = 0; b.angleDirty = true;
+  bodies.push(b); counts.snow++;
+  attachDrag(b);
+  return b;
+}
+function createHat(x, y) {
+  const el = document.createElement('div');
+  el.className = 'santa-hat'; el.innerHTML = '<i></i>';
+  world.appendChild(el);
+  const b = makeBody('hat', x, y, 17, el);
+  b.sc = 0.4; b.half = 50; b.ttl = 7; b.vx = rand(-160, 160); b.vy = -380; b.spin = rand(-300, 300);
+  bodies.push(b);
+}
+function dissolve(b) {
+  if (b.dead) return;
+  spawnPuff(b.x, b.y, b.r, Math.round(10 + b.r / 3));
+  AudioFX.puff();
+  addSnow(b.x, b.r * 1.6, Math.PI * b.r * b.r * 0.4);
+  removeBody(b);
+}
+function explodeGift(b) {
+  if (b.dead) return;
+  sparkles(b.x, b.y, 22, '#ffd86b'); sparkles(b.x, b.y, 10, '#ff4d5e');
+  AudioFX.pop(); AudioFX.chime();
+  removeBody(b);
+}
+
+/* ---- dragging (gifts + snowballs) ---- */
+function attachDrag(b) {
+  const el = b.el;
+  el.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (b.drag) return;
+    e.preventDefault(); e.stopPropagation();
+    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+    b.drag = { id: e.pointerId, ox: b.x - e.clientX, oy: b.y - e.clientY, sx: e.clientX, sy: e.clientY, t0: nowMs(), tx: b.x, ty: b.y, hist: [], moved: false };
+    pushHist(b.drag.hist, e.clientX, e.clientY);
+    b.held = true; wake(b); b.vx = b.vy = 0; dragCount++;
+    el.classList.add('drag');
+  });
+  el.addEventListener('pointermove', e => {
+    const d = b.drag;
+    if (!d || e.pointerId !== d.id) return;
+    d.tx = e.clientX + d.ox; d.ty = e.clientY + d.oy;
+    pushHist(d.hist, e.clientX, e.clientY);
+    if (!d.moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) > 6) d.moved = true;
+  });
+  const end = e => {
+    const d = b.drag;
+    if (!d || e.pointerId !== d.id) return;
+    b.drag = null; b.held = false; dragCount = Math.max(0, dragCount - 1);
+    el.classList.remove('drag');
+    try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+    wake(b);
+    const up = e.type === 'pointerup';
+    if (up && !d.moved && nowMs() - d.t0 < 450) {
+      if (b.type === 'snow') { dissolve(b); return; }
+      const n = nowMs();
+      if (n - b.lastTap < 320) { explodeGift(b); return; }
+      b.lastTap = n; b.vy = -380; b.vx = rand(-90, 90); b.spin = rand(-300, 300); AudioFX.hop();
+      return;
+    }
+    const v = up ? releaseVel(d.hist) : { x: 0, y: 0 };
+    b.vx = v.x; b.vy = v.y;
+    if (b.type === 'snow' && up && Math.hypot(v.x, v.y) > 2000) dissolve(b);   // thrown hard
+  };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+}
+
+/* ---- sound hooks ---- */
+function wallSfx(b, v) { const n = nowMs(); if (n - b.sfxT < 150) return; b.sfxT = n; AudioFX.wall(v); }
+function groundSfx(b, v) {
+  const n = nowMs(); if (n - b.sfxT < 150) return; b.sfxT = n;
+  if (b.type === 'snow') AudioFX.thump(v); else AudioFX.knock(v);
+}
+function impact(a, b, v) {
+  const n = nowMs();
+  if (n - a.sfxT < 140 && n - b.sfxT < 140) return;
+  a.sfxT = b.sfxT = n;
+  if (a.type === 'snow' || b.type === 'snow') AudioFX.thump(v * 0.5); else AudioFX.knock(v);
+}
+
+/* ---- collision ---- */
+function collide(a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y, rr = a.r + b.r;
+  const d2 = dx * dx + dy * dy;
+  if (d2 > (rr + 3) * (rr + 3)) return;
+  let d = Math.sqrt(d2), nx, ny;
+  if (d < 1e-4) { nx = 0; ny = 1; d = 0; } else { nx = dx / d; ny = dy / d; }
+  const bothSnow = a.type === 'snow' && b.type === 'snow';
+  if (ny > 0.2 && !b.held) a.supStamp = simStep;          // b is (partly) below a
+  else if (ny < -0.2 && !a.held) b.supStamp = simStep;    // a is (partly) below b
+  if (bothSnow) {
+    if (ny > 0.5) { a.onStamp = simStep; a.on = b; b.aboveStamp = simStep; }
+    else if (ny < -0.5) { b.onStamp = simStep; b.on = a; a.aboveStamp = simStep; }
+  }
+  if (d >= rr) return;
+  if ((a.held || a.asleep) && (b.held || b.asleep)) {
+    if (a.held && b.asleep) wake(b);
+    else if (b.held && a.asleep) wake(a);
+    else return;
+  }
+  if (a.asleep && b.held) wake(a);
+  if (b.asleep && a.held) wake(b);
+  const ima = (a.held || a.asleep) ? 0 : 1 / a.m, imb = (b.held || b.asleep) ? 0 : 1 / b.m;
+  const sum = ima + imb;
+  if (sum === 0) return;
+  const corr = Math.min(rr - d, 24) * 0.85 / sum;
+  a.x -= nx * corr * ima; a.y -= ny * corr * ima;
+  b.x += nx * corr * imb; b.y += ny * corr * imb;
+  const rvx = b.vx - a.vx, rvy = b.vy - a.vy, vn = rvx * nx + rvy * ny;
+  if (vn < 0) {
+    const snowy = a.type === 'snow' || b.type === 'snow';
+    const e = (-vn > 220) ? (snowy ? 0.08 : 0.3) : 0;
+    const j = -(1 + e) * vn / sum;
+    a.vx -= j * nx * ima; a.vy -= j * ny * ima;
+    b.vx += j * nx * imb; b.vy += j * ny * imb;
+    const tx = -ny, ty = nx, vt = rvx * tx + rvy * ty;
+    const mx = (snowy ? 1.0 : 0.55) * j;
+    const jt = clamp(-vt / sum, -mx, mx);
+    a.vx -= jt * tx * ima; a.vy -= jt * ty * ima;
+    b.vx += jt * tx * imb; b.vy += jt * ty * imb;
+    if (-vn > 140) impact(a, b, -vn);
+    if (-vn > 70) { if (a.asleep) wake(a); if (b.asleep) wake(b); }
+  }
+}
+function buildGrid() {
+  grid.clear();
+  for (const b of bodies) {
+    const k = gk(Math.floor(b.x / CELL), Math.floor(b.y / CELL));
+    let arr = grid.get(k);
+    if (!arr) { arr = []; grid.set(k, arr); }
+    arr.push(b);
+  }
+}
+function solvePairs() {
+  for (const a of bodies) {
+    const cx = Math.floor(a.x / CELL), cy = Math.floor(a.y / CELL);
+    for (let ox = -1; ox <= 1; ox++) for (let oy = -1; oy <= 1; oy++) {
+      const arr = grid.get(gk(cx + ox, cy + oy));
+      if (!arr) continue;
+      for (let k = 0; k < arr.length; k++) { const o = arr[k]; if (o.id > a.id) collide(a, o); }
+    }
+  }
+}
+function constrain(b) {
+  const r = b.r;
+  if (b.x !== b.x || b.y !== b.y) { b.x = W / 2; b.y = 40; b.vx = b.vy = 0; }
+  if (b.x < r) { b.x = r; if (b.vx < 0) { if (-b.vx > 320) wallSfx(b, -b.vx); b.vx *= -0.35; } }
+  else if (b.x > W - r) { b.x = W - r; if (b.vx > 0) { if (b.vx > 320) wallSfx(b, b.vx); b.vx *= -0.35; } }
+  if (b.y < r) { b.y = r; if (b.vy < 0) b.vy *= -0.3; }
+  const gy = H - groundH(b.x, r) - r + sinkOf(b);
+  if (b.y > gy) {
+    b.y = gy; b.grounded = true;
+    if (b.vy > 0) { if (b.vy > 280) { groundSfx(b, b.vy); b.vy = -b.vy * 0.16; } else b.vy = 0; }
+  }
+}
+
+/* ---- Santa ---- */
+const santa = { el: $('santa'), x: 0, y: 0, vx: 0, vy: 0, w: 120, h: 146, mode: 'idle', tx: 0, ty: 0, scx: 1, scy: 1, svx: 0, svy: 0,
+  act: nowMs(), hist: [], moved: false, tele: false, pid: null, ox: 0, oy: 0, sx: 0, sy: 0, t0: 0, bob: 0 };
+function santaSize() { santa.w = santa.el.offsetWidth || 120; santa.h = santa.el.offsetHeight || 146; }
+function santaHome() { return { x: W - santa.w - 16, y: 14 }; }
+function santaPlaceHome() { const h = santaHome(); santa.x = h.x; santa.y = h.y; santa.vx = santa.vy = 0; santa.mode = 'idle'; }
+function santaWallHit(v, axis) {
+  v = Math.min(v, 1800);
+  if (axis === 'x') { santa.svx -= v * 0.006; santa.svy += v * 0.003; } else { santa.svy -= v * 0.006; santa.svx += v * 0.003; }
+  if (v > 200) { const n = nowMs(); if (n - (santa.sfxT || 0) > 160) { santa.sfxT = n; AudioFX.wall(v); } }
+}
+function santaStep(dt) {
+  const s = santa;
+  let tsx = 1, tsy = 1;
+  if (s.mode === 'drag') {
+    const k = 300, c = 2 * Math.sqrt(k) * 0.65;
+    s.vx += (k * (s.tx - s.x) - c * s.vx) * dt; s.vy += (k * (s.ty - s.y) - c * s.vy) * dt;
+    s.x += s.vx * dt; s.y += s.vy * dt;
+    const ddx = Math.abs(s.tx - s.x) / 380, ddy = Math.abs(s.ty - s.y) / 380;
+    tsx = 1 + clamp(ddx, 0, 0.32) - clamp(ddy, 0, 0.2);
+    tsy = 1 + clamp(ddy, 0, 0.32) - clamp(ddx, 0, 0.2);
+    s.x = clamp(s.x, 0, Math.max(0, W - s.w)); s.y = clamp(s.y, 0, Math.max(0, H - s.h));
+  } else if (s.mode === 'fling') {
+    s.x += s.vx * dt; s.y += s.vy * dt;
+    const f = Math.exp(-1.25 * dt); s.vx *= f; s.vy *= f;
+    const maxX = Math.max(0, W - s.w), maxY = Math.max(0, H - s.h);
+    if (s.x < 0) { s.x = 0; santaWallHit(Math.abs(s.vx), 'x'); s.vx = Math.abs(s.vx) * 0.72; }
+    else if (s.x > maxX) { s.x = maxX; santaWallHit(Math.abs(s.vx), 'x'); s.vx = -Math.abs(s.vx) * 0.72; }
+    if (s.y < 0) { s.y = 0; santaWallHit(Math.abs(s.vy), 'y'); s.vy = Math.abs(s.vy) * 0.72; }
+    else if (s.y > maxY) { s.y = maxY; santaWallHit(Math.abs(s.vy), 'y'); s.vy = -Math.abs(s.vy) * 0.72; }
+    if (Math.hypot(s.vx, s.vy) < 14) { s.mode = 'idle'; s.vx = s.vy = 0; }
+  }
+  s.svx += (70 * (tsx - s.scx) - 9 * s.svx) * dt; s.scx += s.svx * dt;
+  s.svy += (70 * (tsy - s.scy) - 9 * s.svy) * dt; s.scy += s.svy * dt;
+}
+function renderSanta(t) {
+  const s = santa;
+  const bob = (s.mode === 'idle' && !reduceMotion) ? Math.sin(t * 0.0018) * 3 : 0;
+  s.el.style.transform = `translate3d(${s.x.toFixed(1)}px,${(s.y + bob).toFixed(1)}px,0) scale(${s.scx.toFixed(3)},${s.scy.toFixed(3)})`;
+}
+function bubble(text) {
+  const d = document.createElement('div');
+  d.className = 'bubble'; d.textContent = text;
+  d.style.left = clamp(santa.x + santa.w / 2 - 50, 8, Math.max(8, W - 130)) + 'px';
+  d.style.top = Math.max(8, santa.y - 24) + 'px';
+  world.appendChild(d);
+  setTimeout(() => d.remove(), 1550);
+}
+function santaClick() {
+  AudioFX.laugh();
+  bubble('Ho Ho Ho! 🎄');
+  const cx = santa.x + santa.w / 2, cy = santa.y + santa.h * 0.62;
+  createHat(cx, santa.y + 10);
+  for (let i = 0; i < 14; i++) createGift(cx + rand(-20, 20), cy + rand(-10, 10), rand(-460, 460), rand(-420, 120));
+  santa.svx += 2.5; santa.svy -= 3.5;
+}
+santa.el.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (santa.pid !== null) return;
+  e.preventDefault(); e.stopPropagation();
+  const s = santa, n = nowMs();
+  try { s.el.setPointerCapture(e.pointerId); } catch (err) {}
+  s.pid = e.pointerId; s.mode = 'drag'; dragCount++;
+  s.ox = s.x - e.clientX; s.oy = s.y - e.clientY; s.tx = s.x; s.ty = s.y;
+  s.sx = e.clientX; s.sy = e.clientY; s.t0 = n; s.moved = false; s.hist = []; pushHist(s.hist, e.clientX, e.clientY);
+  s.act = n; s.vx = s.vy = 0;
+});
+santa.el.addEventListener('pointermove', e => {
+  const s = santa;
+  if (s.pid !== e.pointerId) return;
+  s.tx = clamp(e.clientX + s.ox, 0, Math.max(0, W - s.w)); s.ty = clamp(e.clientY + s.oy, 0, Math.max(0, H - s.h));
+  pushHist(s.hist, e.clientX, e.clientY);
+  if (!s.moved && Math.hypot(e.clientX - s.sx, e.clientY - s.sy) > 6) s.moved = true;
+  s.act = nowMs();
+});
+function santaEnd(e) {
+  const s = santa;
+  if (s.pid !== e.pointerId) return;
+  s.pid = null; dragCount = Math.max(0, dragCount - 1);
+  try { s.el.releasePointerCapture(e.pointerId); } catch (err) {}
+  s.act = nowMs();
+  const up = e.type === 'pointerup';
+  if (up && !s.moved && s.act - s.t0 < 500) { s.mode = 'idle'; s.vx = s.vy = 0; santaClick(); return; }
+  const v = up ? releaseVel(s.hist) : { x: 0, y: 0 };
+  s.vx = v.x * 0.9; s.vy = v.y * 0.9;
+  s.mode = Math.hypot(s.vx, s.vy) > 40 ? 'fling' : 'idle';
+  if (s.mode === 'idle') { s.vx = s.vy = 0; }
+}
+santa.el.addEventListener('pointerup', santaEnd);
+santa.el.addEventListener('pointercancel', santaEnd);
+
+/* ---- main physics step ---- */
+function physicsStep(dt) {
+  simStep++;
+  santaStep(dt);
+  const mx = santa.x + santa.w / 2, my = santa.y + santa.h / 2;
+  for (const b of bodies) {
+    const wasG = b.grounded; b.grounded = false;
+    if (b.held || b.asleep) continue;
+    if (magnetOn && b.type === 'gift') {
+      const dx = mx - b.x, dy = my - b.y, d = Math.hypot(dx, dy) || 1, f = Math.min(2600, 900 + d * 4);
+      b.vx += dx / d * f * dt; b.vy += dy / d * f * dt;
+      const dm = Math.exp(-0.6 * dt); b.vx *= dm; b.vy *= dm;
+    }
+    b.vy += G * dt;
+    if (wasG) {
+      const k = b.type === 'snow' ? 1.5 : (b.type === 'gift' ? 4.5 : 6);
+      b.vx *= Math.exp(-k * dt);
+      if (b.type === 'snow') {
+        const sl = clamp((depthAt(b.x + 8) - depthAt(b.x - 8)) / 16, -0.9, 0.9);
+        b.vx -= sl * G * 0.5 * dt;
+      }
+    }
+    const sp = Math.hypot(b.vx, b.vy);
+    if (sp > 4000) { b.vx *= 4000 / sp; b.vy *= 4000 / sp; }
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    if (b.type !== 'snow') {
+      b.rot += b.spin * dt;
+      if (wasG) b.spin += (clamp(b.vx / b.r * 14, -900, 900) - b.spin) * Math.min(1, 8 * dt);
+      else b.spin *= Math.exp(-0.8 * dt);
+    }
+  }
+  buildGrid();
+  for (let it = 0; it < 3; it++) {
+    solvePairs();
+    for (const b of bodies) if (!b.asleep) constrain(b);
+  }
+}
+
+/* ---- per-frame bookkeeping ---- */
+function applyHeld() {
+  for (const b of bodies) {
+    if (b.held && b.drag) {
+      b.x = clamp(b.drag.tx, b.r, Math.max(b.r, W - b.r));
+      b.y = clamp(b.drag.ty, b.r, Math.max(b.r, H - b.r));
+      b.vx = b.vy = 0;
+    }
+  }
+}
+let lastCrunch = 0;
+function rollAndCarve(b, now) {
+  const dx = b.x - b.prevX, from = b.prevX;
+  b.prevX = b.x;
+  if (!b.grounded || Math.abs(dx) < 0.25) return;
+  b.angle += dx / b.r * 57.2958; b.angleDirty = true;
+  if (b.r >= b.maxR) return;
+  const steps = Math.min(12, Math.ceil(Math.abs(dx) / 12));
+  const seg = Math.min(Math.abs(dx), 160) / steps;
+  let gotSome = false;
+  for (let s = 1; s <= steps; s++) {
+    const xs = from + dx * s / steps;
+    const area = carve(xs, b.r * 0.7, seg * 0.35);
+    if (area > 0) { b.r = Math.min(b.maxR, Math.sqrt(b.r * b.r + area / Math.PI)); gotSome = true; }
+  }
+  if (gotSome) {
+    b.m = b.r * b.r; lastCarve = now;
+    if (now - lastCrunch > 110) { AudioFX.crunch(); lastCrunch = now; }
+  }
+}
+function renderBody(b) {
+  if (b.type === 'snow') {
+    const s = b.r / 50 * 1.04;
+    b.el.style.transform = `translate3d(${(b.x - 50).toFixed(1)}px,${(b.y - 50).toFixed(1)}px,0) scale(${s.toFixed(3)})`;
+    if (b.angleDirty) { b.blob.style.transform = `rotate(${b.angle.toFixed(1)}deg)`; b.angleDirty = false; }
+  } else {
+    b.el.style.transform = `translate3d(${(b.x - 50).toFixed(1)}px,${(b.y - 50).toFixed(1)}px,0) rotate(${b.rot.toFixed(1)}deg) scale(${b.sc.toFixed(3)})`;
+  }
+}
+function postPhysics(dt, now) {
+  let stacked = 0;
+  for (let i = bodies.length - 1; i >= 0; i--) {
+    const b = bodies[i];
+    if (b.ttl !== undefined) {
+      b.ttl -= dt;
+      if (b.ttl < 1) b.el.style.opacity = String(Math.max(0, b.ttl));
+      if (b.ttl <= 0) { removeBody(b); continue; }
+    }
+    if (b.type === 'snow') rollAndCarve(b, now);
+    if (b.type === 'gift' && simStep - b.supStamp < 8) stacked++;
+
+    if (b.held) { b.sleepT = 0; }
+    else if (!b.asleep) {
+      const sp = Math.hypot(b.vx, b.vy);
+      const sup = b.grounded || simStep - b.supStamp < 8;
+      if (sup && sp < 18 && !(magnetOn && b.type === 'gift')) {
+        b.sleepT += dt;
+        if (b.sleepT > 0.5) { b.asleep = true; b.vx = b.vy = 0; b.spin = 0; b.onGround = b.grounded; b.dirty = true; }
+      } else b.sleepT = 0;
+    } else if (b.onGround) {                  // sleeping on the snow: follow surface changes
+      const gy = H - groundH(b.x, b.r) - b.r + sinkOf(b);
+      if (b.y > gy + 0.8) { wake(b); wakeNear(b.x, b.y, b.r * 2.5); }   // snow regrew -> let physics lift the pile
+      else if (b.y < gy - 2.5) { wake(b); wakeNear(b.x, b.y, b.r * 2.5); } // snow was carved away underneath -> fall
+    }
+    if (!b.asleep || b.dirty) { renderBody(b); b.dirty = false; }
+  }
+  stackScore = stacked;
+
+  // snowman faces: only on the TOP ball of a valid stacked pair
+  for (const b of bodies) {
+    if (b.type !== 'snow') continue;
+    const below = b.on && !b.on.dead && simStep - b.onStamp < 12;
+    const hasAbove = simStep - b.aboveStamp < 12;
+    const isTop = below && !hasAbove;
+    b.stackT = isTop ? Math.min(0.4, b.stackT + dt) : Math.max(0, b.stackT - dt * 2.5);
+    if (!b.faceOn && b.stackT >= 0.4) {
+      b.faceOn = true; b.face.classList.add('on'); snowmenFormed++;
+      spawnPuff(b.x, b.y - b.r * 0.5, b.r * 0.6, 8); AudioFX.chime();
+    } else if (b.faceOn && b.stackT <= 0) {
+      b.faceOn = false; b.face.classList.remove('on'); b.hatEl.classList.remove('on');
+    }
+    if (b.faceOn) {
+      let n = 1, c = b;
+      while (c.on && !c.on.dead && simStep - c.onStamp < 12 && n < 5) { n++; c = c.on; }
+      b.hatEl.classList.toggle('on', n >= 3);
+    }
+  }
+}
+
+/* =====================================================================
+   Snow collecting with the cursor / finger (forms new snowballs)
+===================================================================== */
+const snowPtr = { ball: null, acc: 0, lx: 0, ly: 0, lastMove: 0, has: false };
+function releaseForming() {
+  const b = snowPtr.ball;
+  snowPtr.acc = 0;
+  if (!b) return;
+  snowPtr.ball = null;
+  if (b.dead) return;
+  const d = b.drag;
+  b.drag = null; b.held = false; dragCount = Math.max(0, dragCount - 1);
+  b.el.classList.remove('nopt');
+  const v = d ? releaseVel(d.hist) : { x: 0, y: 0 };
+  b.vx = v.x * 0.8; b.vy = 0; wake(b);
+}
+window.addEventListener('pointermove', e => {
+  if (dragCount > 0 && !snowPtr.ball) { snowPtr.lx = e.clientX; snowPtr.ly = e.clientY; snowPtr.has = true; return; }
+  const t = e.target instanceof Element ? e.target : null;
+  const moved = snowPtr.has ? Math.hypot(e.clientX - snowPtr.lx, e.clientY - snowPtr.ly) : 0;
+  snowPtr.lx = e.clientX; snowPtr.ly = e.clientY; snowPtr.has = true;
+  if (menuOpen || (t && t.closest('.card,.panel,.menu-btn,.santa,.gift,.egg,.sb:not(.nopt)'))) { if (snowPtr.ball) releaseForming(); snowPtr.acc = 0; return; }
+  const surfY = H - depthAt(e.clientX);
+  if (e.clientY < surfY - 46) { if (snowPtr.ball) releaseForming(); snowPtr.acc = 0; return; }
+  snowPtr.lastMove = nowMs();
+  if (!snowPtr.ball) {
+    snowPtr.acc += moved;
+    if (snowPtr.acc > 40) {
+      const b = createSnowball(e.clientX, surfY - 11, 11, true);
+      b.held = true; dragCount++;
+      b.drag = { id: -1, tx: e.clientX, ty: H, hist: [], moved: true };
+      pushHist(b.drag.hist, e.clientX, e.clientY);
+      b.prevX = b.x; snowPtr.ball = b; snowPtr.acc = 0;
+      lastCarve = nowMs();
+    }
+  } else {
+    snowPtr.ball.drag.tx = e.clientX; snowPtr.ball.drag.ty = H;
+    pushHist(snowPtr.ball.drag.hist, e.clientX, e.clientY);
+  }
+}, { passive: true });
+window.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') releaseForming(); snowPtr.has = false; });
+window.addEventListener('pointercancel', () => { releaseForming(); snowPtr.has = false; });
+window.addEventListener('blur', releaseForming);
+document.documentElement.addEventListener('mouseleave', releaseForming);
+
+/* =====================================================================
+   Bell (continuous sine swing + ring shake, one transform owner)
+===================================================================== */
+const bellEl = $('bell'), bellWrap = $('bellWrap');
+const bell = { ring: 0, phase: 0, freq: 22, pulse: 0, beat: 0, last: 0 };
+let beatNext = 0;
+function bellRipple() {
+  if (bellWrap.querySelectorAll('.ripple').length > 6) return;
+  const r = document.createElement('div'); r.className = 'ripple';
+  bellWrap.appendChild(r); setTimeout(() => r.remove(), 950);
+}
+function ringBell(fast) {
+  const n = nowMs();
+  if (n - bell.last < 90) return;
+  bell.last = n;
+  AudioFX.bellRing(fast);
+  bell.ring = Math.min(1.5, bell.ring + (fast ? 1.4 : 1.0));
+  bell.freq = fast ? 34 : 22; bell.pulse = 1;
+  bellRipple(); setTimeout(bellRipple, 200);
+  const rc = bellEl.getBoundingClientRect();
+  sparkles(rc.left + rc.width / 2, rc.top + rc.height * 0.6, fast ? 26 : 14, '#ffd86b');
+}
+let lastBellTap = 0;
+bellEl.addEventListener('click', e => {
+  e.stopPropagation();
+  const n = nowMs();
+  ringBell(n - lastBellTap < 320);
+  lastBellTap = n;
+});
+function bellStep(dt, t) {
+  const swing = reduceMotion ? 0 : 9 * Math.sin(t / 1000 * TAU / 3.6);
+  bell.phase += dt * bell.freq;
+  const shake = bell.ring * 26 * Math.sin(bell.phase) * (reduceMotion ? 0.3 : 1);
+  bell.ring *= Math.exp(-dt * 2.4); bell.pulse *= Math.exp(-dt * 5); bell.beat *= Math.exp(-dt * 7);
+  if (beatSync && !music.paused && !reduceMotion) {
+    if (t >= beatNext) { bell.beat = 1; beatNext = Math.max(beatNext + 60000 / CONFIG.beatBpm, t - 1000); }
+  }
+  bellEl.style.transform = `rotate(${(swing + shake).toFixed(2)}deg) scale(${(1 + bell.pulse * 0.16 + bell.beat * 0.1).toFixed(3)})`;
+}
+
+/* =====================================================================
+   Card: countdown, lights, tilt, typewriter, reactions, secret
+===================================================================== */
+const cardEl = $('card'), titleEl = $('title');
+function updateCountdown() {
+  const n = new Date(), y = n.getFullYear();
+  const el = $('countdown');
+  if (n.getMonth() === 11 && n.getDate() === 25) { el.textContent = '🎄 It’s Christmas Day! 🎁'; return; }
+  let x = new Date(y, 11, 25);
+  if (n > x) x = new Date(y + 1, 11, 25);
+  const diff = x - n;
+  const d = Math.floor(diff / 864e5), h = Math.floor(diff % 864e5 / 36e5), m = Math.floor(diff % 36e5 / 6e4), s = Math.floor(diff % 6e4 / 1e3);
+  el.textContent = `🎄 ${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s to Christmas`;
+}
+(function buildLights() {
+  const box = $('lights'), cols = ['#ffd86b', '#ff4d5e', '#4ade80', '#38bdf8'];
+  let i = 0;
+  const add = (l, t) => {
+    const b = document.createElement('i'); b.className = 'bulb';
+    const c = cols[i % 4]; b.style.background = c; b.style.boxShadow = `0 0 12px ${c}`;
+    b.style.left = l; b.style.top = t; b.style.animationDelay = (i * 0.23 % 1.5) + 's';
+    box.appendChild(b); i++;
+  };
+  for (let k = 0; k < 6; k++) { const p = 8 + k * 16.8; add(`calc(${p}% - 4px)`, '-5px'); add(`calc(${p}% - 4px)`, 'calc(100% - 4px)'); }
+  for (let k = 0; k < 3; k++) { const p = 25 + k * 25; add('-5px', `calc(${p}% - 4px)`); add('calc(100% - 4px)', `calc(${p}% - 4px)`); }
+})();
+
+const tilt = { rx: 0, ry: 0, trx: 0, try: 0, cur: '' };
+window.addEventListener('pointermove', e => {
+  if (reduceMotion || e.pointerType === 'touch') return;
+  tilt.trx = (e.clientY / H - 0.5) * -9; tilt.try = (e.clientX / W - 0.5) * 9;
+}, { passive: true });
+document.documentElement.addEventListener('mouseleave', () => { tilt.trx = 0; tilt.try = 0; });
+function tiltStep(dt) {
+  if (reduceMotion) { tilt.trx = tilt.try = 0; }
+  const k = Math.min(1, 8 * dt);
+  tilt.rx += (tilt.trx - tilt.rx) * k; tilt.ry += (tilt.try - tilt.ry) * k;
+  const v = Math.abs(tilt.rx) < 0.01 && Math.abs(tilt.ry) < 0.01 ? 'none' : `perspective(1000px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg)`;
+  if (v !== tilt.cur) { cardEl.style.transform = v; tilt.cur = v; }
+}
+
+// name
+const nameInput = $('nameInput');
+function refreshTitle() {
+  const n = nameInput.value.trim();
+  titleEl.textContent = `Merry Christmas, ${n || CONFIG.defaultName}!`;
+}
+nameInput.addEventListener('input', refreshTitle);
+refreshTitle();
+
+// secret message – double tap on the title
+const secretEl = $('secret');
+secretEl.textContent = CONFIG.secret;
+let lastTitleTap = 0;
+titleEl.addEventListener('pointerup', () => {
+  const n = nowMs();
+  if (n - lastTitleTap < 380) {
+    lastTitleTap = 0;
+    secretEl.classList.toggle('show');
+    confetti(70); AudioFX.chime();
+  } else lastTitleTap = n;
+});
+
+// typewriter love message
+const msgEl = $('msg'), sigEl = $('sig'), reactEl = $('react'), hintEl = $('hint');
+let typeToken = 0;
+async function typeMessage() {
+  const token = ++typeToken;
+  msgEl.innerHTML = ''; sigEl.classList.remove('show'); sigEl.textContent = '';
+  for (const text of CONFIG.lines) {
+    const line = document.createElement('div'); line.className = 'line';
+    const span = document.createElement('span'); const caret = document.createElement('span'); caret.className = 'caret';
+    line.appendChild(span); line.appendChild(caret); msgEl.appendChild(line);
+    if (reduceMotion) { span.textContent = text; caret.remove(); continue; }
+    let out = '';
+    for (const ch of Array.from(text)) {
+      if (token !== typeToken) return;
+      out += ch; span.textContent = out;
+      await sleep(26 + Math.random() * 24);
+    }
+    caret.remove();
+    await sleep(320);
+  }
+  if (token !== typeToken) return;
+  sigEl.textContent = CONFIG.signature;
+  requestAnimationFrame(() => sigEl.classList.add('show'));
+  reactEl.classList.add('show');
+}
+$('giftBtn').addEventListener('click', () => {
+  AudioFX.unlock();
+  hintEl.style.display = 'none';
+  music.volume = +$('volume').value;
+  const p = music.play();
+  if (p && p.catch) p.catch(() => toast('Couldn’t play AUDIO/MUSIC.MP3 – check the file path'));
+  typeMessage();
+  ringBell(false);
+  fireworks(reduceMotion ? 2 : 5);
+  confetti(110);
+});
+reactEl.addEventListener('click', e => {
+  const b = e.target.closest('.pill'); if (!b) return;
+  const rc = b.getBoundingClientRect();
+  textBurst(rc.left + rc.width / 2, rc.top, '💖', 8);
+  AudioFX.chime(); toast('Sent: ' + b.dataset.r);
+});
+
+// naughty / nice
+const NN = [
+  '✅ Nice List — certified, no questions asked 😇',
+  '🎁 Nice List — Santa added extra gifts under your tree',
+  '😏 Naughty… only for stealing my heart 💘',
+  '🎅 Santa checked twice: you’re 100% Nice',
+  '🍪 Nice! Cookies and milk are on the way',
+  '💖 Result: 99% Nice, 1% Mischief'
+];
+const nnEl = $('nn');
+
+// hidden snowman
+const eggEl = $('egg');
+eggEl.addEventListener('pointerup', () => {
+  eggEl.classList.remove('dance'); void eggEl.offsetWidth; eggEl.classList.add('dance');
+  confetti(60); AudioFX.chime(); AudioFX.laugh();
+  const rc = eggEl.getBoundingClientRect();
+  sparkles(rc.left + rc.width / 2, rc.top, 16, '#ffffff');
+});
+
+/* =====================================================================
+   Photo
+===================================================================== */
+const photoEl = $('photo'), frameEl = $('frame'), previewEl = $('menuPreview'), photoInput = $('photoInput');
+let photoURL = null;
+function setPhoto(src) {
+  frameEl.classList.remove('nophoto'); previewEl.style.opacity = '1';
+  photoEl.src = src; previewEl.src = src;
+}
+photoEl.addEventListener('error', () => frameEl.classList.add('nophoto'));
+previewEl.addEventListener('error', () => { previewEl.style.opacity = '.25'; });
+photoInput.addEventListener('change', () => {
+  const f = photoInput.files && photoInput.files[0];
+  if (!f) return;
+  if (photoURL) URL.revokeObjectURL(photoURL);
+  photoURL = URL.createObjectURL(f);
+  setPhoto(photoURL);
+  photoInput.value = '';
+});
+
+/* =====================================================================
+   Music + menu actions
+===================================================================== */
+const music = $('music');
+music.volume = 0.7;
+music.addEventListener('play', () => uiSwitch('music', true));
+music.addEventListener('pause', () => uiSwitch('music', false));
+music.addEventListener('error', () => uiSwitch('music', false));
+$('volume').addEventListener('input', e => { music.volume = +e.target.value; });
+$('snowAmt').addEventListener('input', e => { flakeTarget = +e.target.value; });
+$('snowAmt').value = flakeTarget;
+
+const switches = {
+  music(on) {
+    if (on) { const p = music.play(); if (p && p.catch) p.catch(() => { uiSwitch('music', false); toast('Couldn’t play AUDIO/MUSIC.MP3'); }); }
+    else music.pause();
+  },
+  sfx(on) { AudioFX.enabled = on; uiSwitch('sfx', on); },
+  wind(on) { AudioFX.wind(on); uiSwitch('wind', on); },
+  beat(on) { beatSync = on; beatNext = 0; uiSwitch('beat', on); },
+  magnet(on) { magnetOn = on; uiSwitch('magnet', on); if (on) for (const b of bodies) if (b.type === 'gift') wake(b); },
+  motion(on) { setReduce(on); uiSwitch('motion', on); }
+};
+function setReduce(on) { reduceMotion = on; document.body.classList.toggle('rm', on); }
+
+function rainGifts() {
+  for (let i = 0; i < 25; i++) setTimeout(() => createGift(rand(30, W - 30), -20, rand(-60, 60), rand(0, 120)), i * 70);
+}
+function clearGifts() {
+  let n = 0;
+  for (const b of bodies.slice()) if (b.type === 'gift') { if (n++ < 12) spawnPuff(b.x, b.y, b.r, 3); removeBody(b); }
+  AudioFX.puff();
+}
+async function toggleFullscreen() {
+  const d = document, el = d.documentElement;
+  try {
+    if (!(d.fullscreenElement || d.webkitFullscreenElement)) {
+      if (el.requestFullscreen) await el.requestFullscreen(); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); else toast('Fullscreen isn’t supported here');
+    } else if (d.exitFullscreen) await d.exitFullscreen(); else if (d.webkitExitFullscreen) d.webkitExitFullscreen();
+  } catch (e) { toast('Fullscreen was blocked by the browser'); }
+}
+async function share() {
+  const httpUrl = /^https?:/.test(location.protocol) ? location.href : undefined;
+  const data = { title: 'Merry Christmas 🎄', text: 'A little Christmas card made just for you 💖' };
+  if (httpUrl) data.url = httpUrl;
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+    if (httpUrl && navigator.clipboard) { await navigator.clipboard.writeText(httpUrl); toast('Link copied 💌'); return; }
+    toast('Open this card from a web link to share it');
+  } catch (e) { if (e && e.name !== 'AbortError') toast('Sharing isn’t available here'); }
+}
+const actions = {
+  rain() { rainGifts(); setMenu(false); },
+  clear() { clearGifts(); },
+  naughty() { nnEl.textContent = pick(NN); AudioFX.chime(); setMenu(false); },
+  pickPhoto() { photoInput.click(); },
+  resetPhoto() { if (photoURL) { URL.revokeObjectURL(photoURL); photoURL = null; } setPhoto(CONFIG.defaultPhoto); },
+  fullscreen() { toggleFullscreen(); setMenu(false); },
+  share() { share(); }
+};
+panel.addEventListener('click', e => {
+  const sw = e.target.closest('[data-switch]');
+  if (sw) { AudioFX.click(); switches[sw.dataset.switch](sw.getAttribute('aria-checked') !== 'true'); return; }
+  const act = e.target.closest('[data-action]');
+  if (act && actions[act.dataset.action]) { AudioFX.click(); actions[act.dataset.action](); }
+});
+
+/* =====================================================================
+   Ambient events: lanterns, shooting stars, cursor trail
+===================================================================== */
+function scheduleLantern() {
+  setTimeout(() => {
+    const box = $('lanterns');
+    if (!document.hidden && !reduceMotion && box.childElementCount < 5) {
+      const l = document.createElement('div'); l.className = 'lantern';
+      const dur = rand(15, 24);
+      l.style.left = rand(4, 96) + 'vw'; l.style.animationDuration = dur + 's';
+      box.appendChild(l); setTimeout(() => l.remove(), dur * 1000 + 200);
+    }
+    scheduleLantern();
+  }, rand(5000, 9000));
+}
+function scheduleStar() {
+  setTimeout(() => {
+    if (!document.hidden && !reduceMotion) {
+      const s = document.createElement('div'); s.className = 'star';
+      s.style.top = rand(4, 36) + '%'; s.style.left = rand(55, 98) + '%';
+      $('stars').appendChild(s); setTimeout(() => s.remove(), 1500);
+    }
+    scheduleStar();
+  }, rand(9000, 17000));
+}
+let lastTrail = 0;
+window.addEventListener('pointermove', e => {
+  if (reduceMotion || e.pointerType !== 'mouse' || W < 640) return;
+  const n = nowMs();
+  if (n - lastTrail < 90) return;
+  lastTrail = n;
+  addPart({ t: 'text', x: e.clientX, y: e.clientY, vx: rand(-20, 20), vy: rand(-45, -15), g: 0, drag: 0.5, ttl: 1, ch: pick(['❄', '💖', '✦']), size: rand(11, 16) });
+}, { passive: true });
+
+/* =====================================================================
+   Stats, resize, main loop
+===================================================================== */
+function updateStats() {
+  $('stGifts').textContent = counts.gift;
+  $('stStack').textContent = stackScore;
+  $('stMen').textContent = snowmenFormed;
+  let sum = 0; for (let i = 0; i < depth.length; i++) sum += depth[i];
+  $('stDepth').textContent = clamp(Math.round(sum / depth.length / 46 * 100), 0, 100) + '%';
+}
+function resize() {
+  measure();
+  html.style.setProperty('--H', H + 'px');
+  sizeCanvas(snowfallC, W, H); sizeCanvas(fxC, W, H); sizeCanvas(surfC, W, SURF_H);
+  initDepth();
+  santaSize();
+  santa.x = clamp(santa.x, 0, Math.max(0, W - santa.w)); santa.y = clamp(santa.y, 0, Math.max(0, H - santa.h));
+  for (const b of bodies) { b.x = clamp(b.x, b.r, Math.max(b.r, W - b.r)); b.y = Math.min(b.y, H - b.r); wake(b); }
+  fxDirty = true;
+}
+window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', () => setTimeout(resize, 250));
+
+let last = nowMs(), acc = 0;
+document.addEventListener('visibilitychange', () => { last = nowMs(); });
+function frame(t) {
+  requestAnimationFrame(frame);
+  let dt = (t - last) / 1000; last = t;
+  if (!(dt > 0)) return;
+  if (dt > 0.05) dt = 0.05;
+  const now = nowMs();
+
+  applyHeld();
+  acc += dt;
+  let steps = 0;
+  while (acc >= DT && steps < 6) { physicsStep(DT); acc -= DT; steps++; }
+  if (steps === 6) acc = 0;
+  postPhysics(dt, now);
+
+  // forming snowball: release if the pointer rests
+  if (snowPtr.ball && now - snowPtr.lastMove > 700) releaseForming();
+
+  updateSnow(dt, now);
+  drawSurface();
+  updateFlakes(dt, t);
+  updateParts(dt);
+  drawParts();
+  bellStep(dt, t);
+  tiltStep(dt);
+  renderSanta(t);
+
+  // Santa teleports home after being idle
+  if (santa.mode === 'idle' && santa.pid === null && !santa.tele && now - santa.act > 20000) {
+    const h = santaHome();
+    if (Math.hypot(santa.x - h.x, santa.y - h.y) > 30) {
+      santa.tele = true; santa.el.style.opacity = '0'; AudioFX.whoosh();
+      setTimeout(() => {
+        spawnPuff(santa.x + santa.w / 2, santa.y + santa.h / 2, 30, 10);
+        santaPlaceHome(); santa.el.style.opacity = '1'; santa.act = nowMs(); santa.tele = false;
+        spawnPuff(santa.x + santa.w / 2, santa.y + santa.h / 2, 30, 10);
+      }, 380);
+    } else santa.act = now;
+  }
+}
+
+/* =====================================================================
+   Init
+===================================================================== */
+if (reduceMotion) { document.body.classList.add('rm'); uiSwitch('motion', true); }
+resize();
+santaPlaceHome();
+$('snowAmt').value = flakeTarget;
+updateCountdown(); setInterval(updateCountdown, 1000);
+setInterval(updateStats, 250);
+scheduleLantern(); scheduleStar();
+last = nowMs();
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
